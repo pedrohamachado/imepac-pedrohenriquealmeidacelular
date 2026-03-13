@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { style } from './styles'; 
 import { Input } from '../../components/input';
+import { bancoUsuarios } from '../../banco'; // Importando nosso Banco de Dados
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
@@ -12,22 +13,27 @@ export default function Cadastro() {
   const navigation = useNavigation<any>();
 
   const handleCadastro = () => {
-    // 1. Verificação de campos vazios
     if (!nome || !email || !senha) {
-      alert('Por favor, preencha todos os campos!');
+      Alert.alert('Erro', 'Por favor, preencha todos os campos!');
       return;
     }
 
-    // 2. Usar o alert nativo do navegador para garantir a paragem do código
-    // Quando clicares em "OK", ele executa a linha de baixo
-    alert('Sucesso! A tua conta foi criada.');
-    
-    // 3. Volta para a tela de Login
+    // Verifica se o email já existe no nosso array
+    const emailJaExiste = bancoUsuarios.find(u => u.email === email);
+    if (emailJaExiste) {
+        Alert.alert('Erro', 'Este e-mail já está cadastrado na máquina!');
+        return;
+    }
+
+    // O .push() coloca o novo usuário dentro do Array
+    bancoUsuarios.push({ nome, email, senha });
+
+    Alert.alert('Sucesso!', 'A tua ficha de lutador foi criada. Faça o login!');
     navigation.navigate('Login');
   };
 
   return (
-    <ScrollView contentContainerStyle={[style.container, { paddingBottom: 50 }]}>
+    <ScrollView contentContainerStyle={style.container}>
       <Text style={style.title}>Criar Conta</Text>
 
       <Text style={style.label}>Nome</Text>
@@ -58,16 +64,16 @@ export default function Cadastro() {
 
       <TouchableOpacity 
         onPress={handleCadastro}
-        style={[style.button, { marginTop: 30 }]}
+        style={style.button}
       >
         <Text style={style.buttonText}>FINALIZAR CADASTRO</Text>
       </TouchableOpacity>
 
       <TouchableOpacity 
         onPress={() => navigation.navigate('Login')} 
-        style={{ marginTop: 20 }}
+        style={style.linkButton}
       >
-        <Text style={{ color: '#1565C0', textAlign: 'center', fontWeight: 'bold' }}>
+        <Text style={style.linkText}>
           Já tenho conta (Voltar)
         </Text>
       </TouchableOpacity>

@@ -1,0 +1,98 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0D47A1',
+  },
+  content: {
+    flex: 1,
+    padding: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '900',
+    color: '#ffffff',
+    marginBottom: 20,
+    textTransform: 'uppercase',
+    textShadowColor: '#000000',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 2,
+  },
+  profileCard: {
+    backgroundColor: '#ffffff',
+    width: '100%',
+    maxWidth: 350,
+    borderRadius: 12,
+    padding: 30,
+    alignItems: 'center',
+    elevation: 6,
+    borderWidth: 3,
+    borderColor: '#FBC02D',
+  },
+  avatar: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    borderWidth: 5,
+    borderColor: '#b71c1c',
+    marginBottom: 15,
+  },
+  playerName: {
+    fontSize: 24,
+    fontWeight: '900',
+    color: '#b71c1c',
+    textTransform: 'uppercase',
+  },
+  rank: {
+    fontSize: 16,
+    color: '#F57F17',
+    fontWeight: 'bold',
+    marginTop: 5,
+    marginBottom: 20,
+    textTransform: 'uppercase',
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    borderTopWidth: 2,
+    borderTopColor: '#eee',
+    paddingTop: 20,
+    marginBottom: 25,
+  },
+  statBox: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#666',
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+  },
+  statValue: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#0D47A1',
+    marginTop: 5,
+  },
+  editButton: {
+    flexDirection: 'row',
+    backgroundColor: '#b71c1c',
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    borderRadius: 8,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#FBC02D',
+  },
+  editButtonText: {
+    color: '#fff',
+    fontWeight: '900',
+    fontSize: 16,
+    textTransform: 'uppercase',
+  }
+});

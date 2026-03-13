@@ -3,7 +3,7 @@ import { StyleSheet, Dimensions } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#E3F2FD', // Fundo azul claro suave
+    backgroundColor: '#0D47A1', // Fundo azul marinho Arcade
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -19,47 +19,20 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   title: {
-    fontWeight: 'bold',
-    marginTop: 40,
-    fontSize: 22,
-    color: '#1565C0', // Azul mais escuro e elegante para os títulos
+    fontWeight: '900',
+    marginTop: 20,
+    fontSize: 32,
+    color: '#ffffff', // Branco
+    textTransform: 'uppercase',
+    textShadowColor: '#000000',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 2,
   },
   boxMid: {
     height: Dimensions.get('window').height / 3,
     width: '100%',
     paddingHorizontal: 37,
-  },
-  boxInputEmail: {
-    width: '100%',
-    height: 45, // Um pouco mais alto
-    borderWidth: 1,
-    borderRadius: 12, // Cantos mais arredondados
-    marginTop: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15, // Mais espaço interno
-    backgroundColor: '#ffffff', // Fundo branco
-    borderColor: '#90CAF9', // Borda azul clara
-    elevation: 2, // Ligeira sombra (estilo 3D)
-    marginBottom: 10, // Espaço extra abaixo do email
-  },
-  boxInputSenha: {
-    width: '100%',
-    height: 45,
-    borderWidth: 1,
-    borderRadius: 12,
-    marginTop: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    backgroundColor: '#ffffff',
-    borderColor: '#90CAF9',
-    elevation: 2,
-  },
-  input: {
-    height: '100%',
-    width: '90%',
-    color: '#333', // Cor do texto ao escrever
+    justifyContent: 'center',
   },
   boxBottom: {
     height: Dimensions.get('window').height / 3,
@@ -69,11 +42,28 @@ export const styles = StyleSheet.create({
   },
   button: {
     width: 200,
-    height: 50, // Botão um pouco mais largo
+    height: 50,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1976D2', // Azul vibrante a combinar com o registo
-    borderRadius: 12,
-    elevation: 3, // Sombra para destacar o botão
+    backgroundColor: '#b71c1c', // Vermelho Lutador
+    borderRadius: 8,
+    elevation: 5,
+    borderWidth: 2,
+    borderColor: '#FBC02D', // Borda Dourada
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: '900',
+    fontSize: 18,
+    textTransform: 'uppercase',
+  },
+  linkButton: {
+    marginTop: 20,
+  },
+  linkText: {
+    color: '#FFEB3B', // Amarelo para destacar no azul
+    fontWeight: 'bold',
+    fontSize: 14,
+    textTransform: 'uppercase',
   }
 });

@@ -1,61 +1,56 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import Menu from "../../components/menu"; // <-- IMPORTAÇÃO DO MENU AQUI
+import { styles } from './style';
+import Menu from '../../components/menu';
+import { MaterialIcons } from '@expo/vector-icons';
 
 export default function Home() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
 
   return (
     <View style={styles.container}>
-      {/* COMPONENTE MENU FIXADO NO TOPO */}
       <Menu />
-      
-      {/* CONTEÚDO ORIGINAL DA HOME CENTRALIZADO */}
-      <View style={styles.content}>
-        <Text style={styles.title}>Bem-vindo à Home! 🎉</Text>
-        <Text style={styles.subtitle}>Você concluiu o curso com sucesso.</Text>
+      <ScrollView contentContainerStyle={styles.content}>
         
-        <TouchableOpacity 
-          style={styles.button} 
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.buttonText}>Sair / Voltar</Text>
-        </TouchableOpacity>
-      </View>
+        {/* Cabeçalho da Home */}
+        <View style={styles.header}>
+          <MaterialIcons name="sports-esports" size={70} color="#d32f2f" />
+          <Text style={styles.title}>Street Fighter Codex</Text>
+          <Text style={styles.subtitle}>O seu guia definitivo de combate</Text>
+        </View>
+
+        {/* Botões de Acesso Rápido */}
+        <View style={styles.cardsContainer}>
+          
+          <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("Selecao")}>
+            <MaterialIcons name="groups" size={45} color="#1565C0" />
+            <Text style={styles.cardTitle}>Lutadores</Text>
+            <Text style={styles.cardDesc}>Conheça o elenco</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("Fundamentos")}>
+            <MaterialIcons name="menu-book" size={45} color="#F57F17" />
+            <Text style={styles.cardTitle}>Dicas</Text>
+            <Text style={styles.cardDesc}>Aprenda o básico</Text>
+          </TouchableOpacity>
+
+          {/* O CARTÃO QUE FALTAVA: SUGERIR */}
+          <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("Sugestao")}>
+            <MaterialIcons name="lightbulb" size={45} color="#fbc02d" />
+            <Text style={styles.cardTitle}>Sugerir</Text>
+            <Text style={styles.cardDesc}>Falta alguém?</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("Perfil")}>
+            <MaterialIcons name="person" size={45} color="#4CAF50" />
+            <Text style={styles.cardTitle}>Meu Perfil</Text>
+            <Text style={styles.cardDesc}>Seus status de luta</Text>
+          </TouchableOpacity>
+
+        </View>
+
+      </ScrollView>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: '#E3F2FD' // Mantive sua cor de fundo original
-  },
-  content: {
-    flex: 1, 
-    justifyContent: 'center', 
-    alignItems: 'center', 
-  },
-  title: { 
-    fontSize: 28, 
-    fontWeight: 'bold', 
-    color: '#1565C0',
-    marginBottom: 10
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 30
-  },
-  button: { 
-    backgroundColor: '#d32f2f', 
-    paddingHorizontal: 30, 
-    paddingVertical: 12, 
-    borderRadius: 8 
-  },
-  buttonText: { 
-    color: '#fff', 
-    fontWeight: 'bold' 
-  }
-});
